@@ -1,0 +1,26 @@
+# Pravidla projektu
+
+## Jednoduchost
+- Preferuj jednoduchá řešení před složitými
+- DRY – neopakuj zbytečně kód
+- YAGNI – neimplementuj funkce předem, dokud nejsou potřeba
+
+## Bezpečnost
+- Nikdy neukládej citlivá data (API klíče, hesla) v kódu
+- Validuj uživatelský vstup
+- Používej bezpečné závislosti, aktualizuj knihovny
+
+## Čitelnost
+- Smysluplné názvy proměnných a funkcí
+- Krátké funkce s jasným účelem
+- Komentáře tam, kde logika není zřejmá
+
+## Modularita
+- Rozděluj kód do malých, souvisících modulů
+- Nízká vazba mezi moduly, vysoká soudržnost uvnitř
+- Jeden modul = jedna odpovědnost
+
+## Konzistence
+- Jednotný formátování kódu v celém projektu
+- Stejné konvence pojmenování (camelCase, kebab-case atd.)
+- Konzistentní struktura souborů a složek
