@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseFile } from "./parseFile";
+import { parseFile, parseFileToNumbers } from "./parseFile";
 import { parseDigit } from "./digitMap";
 import { parseEntry } from "./parseEntry";
 
@@ -52,13 +52,16 @@ describe("parseEntry", () => {
 });
 
 describe("parseFile", () => {
-  it("parsuje jeden entry", () => {
+  it("parsuje jeden entry s accountNumber a entryLines", () => {
     const content = `   _  _     _  _  _  _  _ 
   | _| _||_||_ |_   ||_||_|
   ||_  _|  | _||_|  ||_| _|
 
 `;
-    expect(parseFile(content)).toEqual(["123456789"]);
+    const result = parseFile(content);
+    expect(result).toHaveLength(1);
+    expect(result[0].accountNumber).toBe("123456789");
+    expect(result[0].entryLines).toHaveLength(3);
   });
 
   it("parsuje více entries oddělených prázdným řádkem", () => {
@@ -71,7 +74,7 @@ describe("parseFile", () => {
   |  |  |  |  |  |  |  |  |
 
 `;
-    expect(parseFile(content)).toEqual(["000000000", "111111111"]);
+    expect(parseFileToNumbers(content)).toEqual(["000000000", "111111111"]);
   });
 
   it("vrátí prázdné pole pro prázdný vstup", () => {
